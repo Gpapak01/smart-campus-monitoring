@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "protocol": {
+    "created_at_utc": "2026-12-15T12:36:13.540999+00:00",
+    "board_id": "0036",
+    "purpose": "Additional fixed research comparison rows only; not selected operational door states",
+    "components": {
+      "door_G": "gas_particles__plus_pressure",
+      "door_H": "gas_all_retained_particles__plus_pressure"
+    },
+    "training_days": [
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-19",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-06",
+      "2026-11-13",
+      "2026-11-25"
+    ],
+    "training_rows": 5416,
+    "last_training_timestamp": "2026-11-25T14:57:01.029000+00:00",
+    "excluded_benchmark_days": [
+      "2026-10-20",
+      "2026-10-24",
+      "2026-11-18",
+      "2026-11-20"
+    ],
+    "source_sha256": {
+      "models/pressure_reassessment_v2/protocol_before_fitting.json": "c1949ccc0565941f7fb9256cdb83fbe561200209585d1ef58e14bbd4a79efbb4",
+      "models/pressure_reassessment_v2/door/labeled_features.csv.gz": "a27cfc6997ad81bc6277a2ee008472a9b7e585cb77533f8c85c6a0166028744e",
+      "models/pressure_reassessment_v2/door/predictions.csv.gz": "7b5c84adbadc07d8856e8cd371df07615a80452079699e9bf84b639ddeafce31"
+    },
+    "threshold": "score>0.5,exact tie Closed;no new smoothing,blending or live tuning",
+    "history": "Same thirteen causal long-history inputs per channel;15min continuous history,pressure300-1100hPa;existing6hgas-context readiness unchanged",
+    "recording": "Use the existing research recording;fresh observations never retrain these classifiers",
+    "fresh_validation_limit": "Selected after inspected historical comparisons. New sessions used for selection are not untouched final tests."
+  },
+  "components": {
+    "door_G": {
+      "file": "door_G.joblib",
+      "sha256": "0bf0d248a0b7616dbd2ee2fea2d20326135f7b0d564d28ec0a29deed36fda33d"
+    },
+    "door_H": {
+      "file": "door_H.joblib",
+      "sha256": "9223645b8a00598e6e0dc255cb2262d24e4955e6f8c002395ef4e3f0a745bb14"
+    }
+  },
+  "new_historical_classifier_fits": 2
+}

@@ -1,0 +1,158 @@
+{
+  "status": "complete",
+  "protocol": {
+    "created_at_utc": "2026-12-13T18:47:27.336508+00:00",
+    "board_id": "0036",
+    "purpose": "Fixed research inference comparison, not validated room states or a new candidate search",
+    "door_components": {
+      "door_A": "logistic_regression__gas__raw",
+      "door_B": "logistic_regression__gas_particles__raw",
+      "door_D": "logistic_regression__gas__background",
+      "door_E": "gradient_boosting__gas_particles__background"
+    },
+    "occupancy_components": {
+      "occupancy_A": "15min__pm1",
+      "occupancy_B": "15min__pm1__plus_temperature_humidity"
+    },
+    "occupancy_label_scenario": "original",
+    "occupancy_training_rows": 7158,
+    "occupancy_last_training_timestamp": "2026-11-25T14:57:01.029000+00:00",
+    "occupancy_training_days": [
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-06",
+      "2026-11-13",
+      "2026-11-18",
+      "2026-11-20",
+      "2026-11-25"
+    ],
+    "occupancy_feature_source": "models/occupancy_joint_thermal_v1/labeled_features.csv.gz",
+    "occupancy_feature_source_sha256": "cd2c593c70814480295ffc08d7bc7eeaa038a10d266202960b7c43722ba23782",
+    "occupancy_columns": {
+      "occupancy_A": [
+        "PM1__minus_mean_1min",
+        "PM1__minus_mean_5min",
+        "PM1__std_5min",
+        "PM1__minus_mean_10min",
+        "PM1__std_10min",
+        "PM1__minus_mean_15min",
+        "PM1__std_15min"
+      ],
+      "occupancy_B": [
+        "PM1__minus_mean_1min",
+        "PM1__minus_mean_5min",
+        "PM1__std_5min",
+        "PM1__minus_mean_10min",
+        "PM1__std_10min",
+        "PM1__minus_mean_15min",
+        "PM1__std_15min",
+        "BME_T__minus_mean_1min",
+        "BME_T__minus_mean_5min",
+        "SEN_T__minus_mean_1min",
+        "SEN_T__minus_mean_5min",
+        "SEN_minus_BME_T",
+        "BME_T__std_5min",
+        "SEN_T__std_5min",
+        "BME_T__minus_mean_10min",
+        "BME_T__std_10min",
+        "SEN_T__minus_mean_10min",
+        "SEN_T__std_10min",
+        "BME_T__minus_mean_15min",
+        "BME_T__std_15min",
+        "SEN_T__minus_mean_15min",
+        "SEN_T__std_15min",
+        "BME_H__minus_mean_1min",
+        "BME_H__minus_mean_5min",
+        "SEN_H__minus_mean_1min",
+        "SEN_H__minus_mean_5min",
+        "SEN_minus_BME_H",
+        "BME_H__std_5min",
+        "SEN_H__std_5min",
+        "BME_H__minus_mean_10min",
+        "BME_H__std_10min",
+        "SEN_H__minus_mean_10min",
+        "SEN_H__std_10min",
+        "BME_H__minus_mean_15min",
+        "BME_H__std_15min",
+        "SEN_H__minus_mean_15min",
+        "SEN_H__std_15min"
+      ]
+    },
+    "threshold": "score>0.5;exact tie negative;no display smoothing",
+    "blends": {
+      "door_C": [
+        "door_A",
+        "door_B"
+      ],
+      "door_F": [
+        "door_B",
+        "door_D"
+      ],
+      "occupancy_blend": [
+        "occupancy_A",
+        "occupancy_B"
+      ]
+    },
+    "background": "Original own-channel Ridge recipe; prior seven UTC days only, first target per five-minute bin, minimum100rows/two days;fit once per target day;never current-day labels",
+    "fresh_observations": "December11/13 and live observations excluded from classifier fitting; original/recalled/all-likely results remain separate",
+    "evaluation": "Record all outputs,unknown states and delivery delay;no live candidate switching or tuning;session used for selection is not untouched final validation",
+    "sources": {
+      "door_A": {
+        "path": "models/door_background_models_v1/exploratory_logistic_regression__gas__raw.joblib",
+        "sha256": "d5c9133f3ebb1f2dfec44a272c2e066089baf4bfeaea05fcd92f8e93418ce321"
+      },
+      "door_B": {
+        "path": "models/door_background_models_v1/exploratory_logistic_regression__gas_particles__raw.joblib",
+        "sha256": "5a8cb20e09930efd2a13f67d31e62a12acaa9a9bfc91109960d607cda4389a4e"
+      },
+      "door_D": {
+        "path": "models/door_background_models_v1/exploratory_logistic_regression__gas__background.joblib",
+        "sha256": "073422ac96910d91b224a1ea301f4dbc68458afe81154b32e05b935cff468d46"
+      },
+      "door_E": {
+        "path": "models/door_background_models_v1/exploratory_gradient_boosting__gas_particles__background.joblib",
+        "sha256": "1d2e2f0a7385cf6cbd06ac4bdcab54d20c63c99aedc2ed6e3d19d79f28bf7578"
+      }
+    }
+  },
+  "components": {
+    "door_A": {
+      "file": "door_A.joblib",
+      "sha256": "d5c9133f3ebb1f2dfec44a272c2e066089baf4bfeaea05fcd92f8e93418ce321"
+    },
+    "door_B": {
+      "file": "door_B.joblib",
+      "sha256": "5a8cb20e09930efd2a13f67d31e62a12acaa9a9bfc91109960d607cda4389a4e"
+    },
+    "door_D": {
+      "file": "door_D.joblib",
+      "sha256": "073422ac96910d91b224a1ea301f4dbc68458afe81154b32e05b935cff468d46"
+    },
+    "door_E": {
+      "file": "door_E.joblib",
+      "sha256": "1d2e2f0a7385cf6cbd06ac4bdcab54d20c63c99aedc2ed6e3d19d79f28bf7578"
+    },
+    "occupancy_A": {
+      "file": "occupancy_A.joblib",
+      "sha256": "c9d85ee94a29c9e172e5f1262c2e83a34b88aa2ba463448f4905e403fa1f1192"
+    },
+    "occupancy_B": {
+      "file": "occupancy_B.joblib",
+      "sha256": "15469c65abfb0d0ab3d04771db1404025643d9ab7d9f58b4b308442957fd6ca0"
+    }
+  },
+  "new_classifier_fits": 2,
+  "reused_door_components": 4,
+  "runtime_code_sha256": "be20338cd69d93bc9f462abb90819a95cf1a7724e8621a6b700fe718ff08748a"
+}
